@@ -390,7 +390,7 @@ function DropOffers({ products, onBack, onAddToCart, navigateTo }) {
 // ==========================================
 // 🚀 MAIN HOME COMPONENT
 // ==========================================
-function Home({ navigateTo, cartItems, dbProducts, handleOpenProduct, handleAddToCart, handleToggleWishlist, onMenuClick, setActiveCoupon, isMobile }) {
+function Home({ navigateTo, cartItems, dbProducts, handleOpenProduct, handleAddToCart, handleToggleWishlist, onMenuClick, setActiveCoupon, isMobile, currentPage = 'home' }) {
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   
@@ -1161,6 +1161,7 @@ function App() {
       : (
         <Home 
           isMobile={isMobile}
+          currentPage={currentPage}
           navigateTo={navigateTo} 
           cartItems={cartItems} 
           dbProducts={dbProducts} 
@@ -1189,7 +1190,7 @@ function App() {
           activeCoupon={activeCoupon} 
           onClose={() => setShowCheckout(false)} 
           onOrderSuccess={handleOrderPlacedSuccess} 
-          onClearCart={() => setCartItems([])} 
+          onClearCart={clearCart} 
         />
       )}
       
